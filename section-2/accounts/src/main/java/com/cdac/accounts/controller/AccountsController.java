@@ -1,11 +1,14 @@
 package com.cdac.accounts.controller;
 
 import com.cdac.accounts.constants.AccountsConstants;
+import com.cdac.accounts.dto.AccountsContactInfoDto;
 import com.cdac.accounts.dto.CustomerDto;
 import com.cdac.accounts.dto.ResponseDto;
 import com.cdac.accounts.service.IAccountsService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -18,9 +21,22 @@ import org.springframework.web.bind.annotation.*;
 public class AccountsController {
 
     private final IAccountsService iAccountsService;
+    private final String buildVersion;
+    private final Environment  environment;
+    private final AccountsContactInfoDto accountsContactInfoDto;
 
-    public AccountsController(IAccountsService iAccountsService) {
+
+    public AccountsController(
+            IAccountsService iAccountsService,
+            @Value("${build.version}")
+            String buildVersion,
+            Environment environment,
+            AccountsContactInfoDto accountsContactInfoDto
+    ) {
         this.iAccountsService = iAccountsService;
+        this.buildVersion = buildVersion;
+        this.environment = environment;
+        this.accountsContactInfoDto = accountsContactInfoDto;
     }
 
     @PostMapping("/create")
@@ -66,5 +82,22 @@ public class AccountsController {
                     .status(HttpStatus.EXPECTATION_FAILED)
                     .body(new ResponseDto(AccountsConstants.STATUS_417, AccountsConstants.MESSAGE_417_DELETE));
         }
+    }
+
+    @GetMapping("/build-info")
+    public ResponseEntity<String> getBuildInfo() {
+        return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
+    }
+
+    @GetMapping("/java-version")
+    public ResponseEntity<String> getJavaVersion() {
+        return ResponseEntity.status(HttpStatus.OK).body(environment.getProperty("JAVA_HOME"));
+    }
+
+    @GetMapping("/contact-info")
+    public ResponseEntity<AccountsContactInfoDto> getContactInfo() {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(accountsContactInfoDto);
     }
 }
