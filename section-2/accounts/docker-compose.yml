@@ -1,6 +1,6 @@
 services:
   accounts:
-    image: "cdac/accounts:s4"
+    image: "suyash1008/accounts:s4"
     container_name: accounts-ms
     restart: unless-stopped
     ports:
@@ -13,7 +13,7 @@ services:
       - cdacbank
 
   loans:
-    image: "cdac/loans:s4"
+    image: "suyash1008/loans:s4"
     container_name: loans-ms
     restart: unless-stopped
     ports:
@@ -26,7 +26,7 @@ services:
       - cdacbank
 
   cards:
-    image: "cdac/cards:s4"
+    image: "suyash1008/cards:s4"
     container_name: cards-ms
     restart: unless-stopped
     ports:
