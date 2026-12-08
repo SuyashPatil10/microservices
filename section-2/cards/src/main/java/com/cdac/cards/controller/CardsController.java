@@ -20,10 +20,10 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 public class CardsController {
 
-    private ICardsService iCardsService;
-    private Environment environment;
-    private CardsContactInfoDto cardsContactInfoDto;
-    private String buildVersion;
+    private final ICardsService iCardsService;
+    private final Environment environment;
+    private final CardsContactInfoDto cardsContactInfoDto;
+    private final String buildVersion;
 
     public CardsController(ICardsService iCardsService,
                            Environment environment,

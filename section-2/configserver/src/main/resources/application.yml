@@ -9,8 +9,16 @@ spring:
   cloud:
     config:
       server:
-        native:
-          search-locations: classpath:/config
+#        native:
+#          search-locations: classpath:/config
+#          search-locations: file:/home/suyash/learn/microservices/section-2/configserver/src/main/resources/config
+
+        git:
+          uri: "https://github.com/SuyashPatil10/microservices.git"
+          default-label: main
+          timeout: 5
+          clone-to-start: true
+          force-pull: true
 
 logging:
   pattern:
