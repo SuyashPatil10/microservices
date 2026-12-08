@@ -1,6 +1,10 @@
 server:
   port: 8071
 
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+
 spring:
   application:
     name: configserver
@@ -20,6 +24,5 @@ spring:
           clone-to-start: true
           force-pull: true
 
-logging:
-  pattern:
-    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+encrypt:
+  key: "bbb0818d0089c370be693d587f7c5dd6"
