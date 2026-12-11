@@ -9,7 +9,8 @@ spring:
   application:
     name: configserver
   profiles:
-    active: native
+#    active: native
+    active: git
   cloud:
     config:
       server:
@@ -18,11 +19,25 @@ spring:
 #          search-locations: file:/home/suyash/learn/microservices/section-2/configserver/src/main/resources/config
 
         git:
-          uri: "https://github.com/SuyashPatil10/microservices.git"
+          uri: "https://github.com/SuyashPatil10/microservices-configs.git"
           default-label: main
           timeout: 5
           clone-to-start: true
           force-pull: true
+        monitor:
+          validation-filter-enabled: false
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
 
 encrypt:
   key: "bbb0818d0089c370be693d587f7c5dd6"

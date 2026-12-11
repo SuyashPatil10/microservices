@@ -1,0 +1,43 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m---------------------------< [0;36mcom.cdac:cards[0;1m >---------------------------[m
+[[1;34mINFO[m] [1mBuilding  0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.5.0:resources[m [1m(default-resources)[m @ [36mcards[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.15.0:compile[m [1m(default-compile)[m @ [36mcards[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjib-maven-plugin:3.5.2:dockerBuild[m [1m(default-cli)[m @ [36mcards[0;1m ---[m
+[[1;33mWARNING[m] 'mainClass' configured in 'maven-jar-plugin' is not a valid Java class: ${start-class}
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Containerizing application to Docker daemon as suyash1008/cards...
+[[1;33mWARNING[m] Base image 'eclipse-temurin:25-jre' does not use a specific image digest - build may not be reproducible
+[[1;34mINFO[m] Getting manifest for base image eclipse-temurin:25-jre...
+[[1;34mINFO[m] Building dependencies layer...
+[[1;34mINFO[m] Building resources layer...
+[[1;34mINFO[m] Building classes layer...
+[[1;34mINFO[m] Building jvm arg files layer...
+[[1;34mINFO[m] The base image requires auth. Trying again for eclipse-temurin:25-jre...
+[[1;34mINFO[m] Using credentials from Docker config (/home/suyash/.docker/config.json) for eclipse-temurin:25-jre
+[[1;34mINFO[m] Using base image with digest: sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Container entrypoint set to [java, -cp, @/app/jib-classpath-file, com.cdac.cards.CardsApplication]
+[[1;34mINFO[m] Loading to Docker daemon...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Built image to Docker daemon as suyash1008/cards
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  10.554 s
+[[1;34mINFO[m] Finished at: 2026-12-11T18:19:49+05:30
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[0m[0m
