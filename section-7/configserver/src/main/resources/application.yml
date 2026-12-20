@@ -1,0 +1,46 @@
+server:
+  port: 8071
+
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+
+spring:
+  application:
+    name: configserver
+  profiles:
+#    active: native
+    active: git
+  cloud:
+    config:
+      server:
+#        native:
+#          search-locations: classpath:/config
+#          search-locations: file:/home/suyash/learn/microservices/section-2/configserver/src/main/resources/config
+
+        git:
+          uri: "https://github.com/SuyashPatil10/microservices-configs.git"
+          default-label: main
+          timeout: 5
+          clone-to-start: true
+          force-pull: true
+        monitor:
+          validation-filter-enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+encrypt:
+  key: "bbb0818d0089c370be693d587f7c5dd6"
