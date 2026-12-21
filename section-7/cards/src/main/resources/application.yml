@@ -8,7 +8,7 @@ spring:
       - "prod"
   datasource:
     url: "jdbc:postgresql://localhost:5434/cardsdb"
-    username: postgres
+    username: root
     password: root
   jpa:
     show-sql: true
