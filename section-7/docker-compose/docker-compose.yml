@@ -1,26 +1,39 @@
 services:
-
-  rabbit:
-    image: rabbitmq:4-management
+  accountsdb:
+    container_name: accountsdb
     ports:
-      - "5672:5672"
-      - "15672:15672"
-    deploy:
-      resources:
-        limits:
-          memory: 512m
-    healthcheck:
-      test: rabbitmq-diagnostics check_port_connectivity
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 5s
+      - "5432:5432"
+    volumes:
+      - /home/suyash/postgres-volumes/accounts:/var/lib/postgresql
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set RABBITMQ_DEFAULT_USER in the env file}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set RABBITMQ_DEFAULT_PASS in the env file}
+     POSTGRES_DB: accountsdb
     extends:
       file: common-config.yml
-      service: network-deploy-service
+      service: microservice-db-config
+
+  loansdb:
+    container_name: loansdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - /home/suyash/postgres-volumes/loans:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: loansdb
+    extends:
+      file: common-config.yml
+      service: microservice-db-config
+
+  cardsdb:
+    container_name: cardsdb
+    ports:
+      - "5434:5432"
+    volumes:
+      - /home/suyash/postgres-volumes/cards:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: cardsdb
+    extends:
+      file: common-config.yml
+      service: microservice-db-config
 
   configserver:
     image: "suyash1008/configserver"
@@ -33,9 +46,6 @@ services:
       timeout: 5s
       retries: 10
       start_period: 5s
-    depends_on:
-      rabbit:
-        condition: service_healthy
     extends:
       file: common-config.yml
       service: microservice-base-config
@@ -45,8 +55,12 @@ services:
     container_name: accounts-ms
     ports:
       - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://accountsdb:5432/accountsdb"
     depends_on:
       configserver:
+        condition: service_healthy
+      accountsdb:
         condition: service_healthy
     extends:
       file: common-config.yml
@@ -57,8 +71,12 @@ services:
     container_name: loans-ms
     ports:
       - "8090:8090"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://loansdb:5432/loansdb"
     depends_on:
       configserver:
+        condition: service_healthy
+      loansdb:
         condition: service_healthy
     extends:
       file: common-config.yml
@@ -69,8 +87,12 @@ services:
     container_name: cards-ms
     ports:
       - "9000:9000"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://cardsdb:5432/cardsdb"
     depends_on:
       configserver:
+        condition: service_healthy
+      cardsdb:
         condition: service_healthy
     extends:
       file: common-config.yml
